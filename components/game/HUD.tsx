@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX, Command } from "lucide-react";
 import { useGame } from "./GameProvider";
-import CvButton from "../CvButton";
 import { LangSwitch, ThemeSwitch } from "../Switchers";
 
 /** Barra de navegación flotante con progreso de lectura. */
@@ -62,9 +61,8 @@ export default function HUD() {
           className="group flex items-center gap-2.5"
           aria-label={`${profile.fullName}, ${t.backHome}`}
         >
-          <span className="relative block h-9 w-9 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 p-[2px] shadow-[0_0_20px_-4px_#a855f7] transition-transform group-hover:scale-110">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={profile.avatar} alt="" className="h-full w-full rounded-full object-cover" draggable={false} />
+          <span className="relative grid h-9 w-9 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-violet-600 to-fuchsia-600 font-display text-xs font-bold tracking-wider text-white shadow-[0_0_20px_-4px_#a855f7] transition-transform group-hover:scale-110">
+            {profile.initials}
           </span>
           <span className="font-display hidden text-sm font-semibold whitespace-nowrap text-ink sm:block lg:hidden">{profile.fullName}</span>
         </a>
@@ -110,7 +108,6 @@ export default function HUD() {
             <span className="hidden sm:inline">{t.menu}</span>
             <span className="hidden font-mono text-[10px] text-subtle xl:inline">Ctrl K</span>
           </button>
-          <CvButton label="CV" iconClass="h-3.5 w-3.5" className="btn btn-primary hidden h-9 px-4 text-xs sm:inline-flex" />
         </div>
       </div>
     </header>

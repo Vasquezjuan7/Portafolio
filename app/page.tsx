@@ -15,7 +15,6 @@ import Arena from "../components/sections/Arena";
 import Allies from "../components/sections/Allies";
 import Contact from "../components/sections/Contact";
 import Credits from "../components/sections/Credits";
-import NameTag from "../components/NameTag";
 
 export default function Home() {
   return (
@@ -35,8 +34,6 @@ export default function Home() {
       </main>
 
       <Credits />
-
-      <NameTag />
 
       <Minimap />
       <Toasts />

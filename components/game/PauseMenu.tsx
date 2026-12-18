@@ -5,7 +5,6 @@ import { X, Check, Lock, ArrowRight } from "lucide-react";
 import { ACHIEVEMENTS, MAX_XP, useGame } from "./GameProvider";
 import { resetSave } from "./store";
 import { sfx } from "./sfx";
-import CvButton from "../CvButton";
 import { LANGS } from "../../data/portfolio";
 
 type Tab = "logros" | "ajustes";
@@ -90,13 +89,6 @@ export default function PauseMenu() {
               );
             })}
           </ol>
-          <CvButton className="btn btn-primary mt-5 w-full px-5 py-3 text-sm" />
-          <div className="mt-2 grid grid-cols-3 gap-2">
-            <CvButton mode="view" iconClass="h-3.5 w-3.5" className="btn btn-ghost px-3 py-2.5 text-xs" />
-            {LANGS.map((l) => (
-              <CvButton key={l} lang={l} label={`${t.cvIn} ${l.toUpperCase()}`} iconClass="h-3.5 w-3.5" className="btn btn-ghost px-3 py-2.5 text-xs" />
-            ))}
-          </div>
         </div>
 
         <div className="panel anim-pop p-6" style={{ animationDelay: "0.06s" }}>

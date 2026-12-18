@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useGame } from "../game/GameProvider";
 import { CountUp, RotatingText } from "../fx/Effects";
-import CvButton from "../CvButton";
 
 /** Línea de texto cuyas letras entran en 3D una a una. */
 function SplitLine({ text, delay = 0, charClass = "" }: { text: string; delay?: number; charClass?: string }) {
@@ -126,14 +125,13 @@ export default function Hero() {
           </p>
 
           <div className="anim-rise flex flex-wrap gap-3" style={{ animationDelay: "1s" }}>
-            <CvButton className="btn btn-primary magnetic px-8 py-4 text-sm" />
             <a
               href="#misiones"
               onClick={(e) => {
                 e.preventDefault();
                 travel("misiones");
               }}
-              className="btn btn-ghost magnetic group bg-black/30 px-8 py-4 text-sm"
+              className="btn btn-primary magnetic group px-8 py-4 text-sm"
             >
               {t.seeProjects}
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />

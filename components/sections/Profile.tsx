@@ -72,27 +72,14 @@ export default function Profile() {
 
       <div className="mt-20 grid gap-6 lg:grid-cols-3">
         <div className="reveal panel panel-hover p-7 lg:col-span-2">
-          <div className="grid gap-7 sm:grid-cols-[minmax(0,190px)_1fr]">
-            <figure className="relative mx-auto w-full max-w-[220px] sm:mx-0">
-              <div className="glow-border relative aspect-[3/4] overflow-hidden rounded-2xl border border-line bg-surface">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={profile.photo} alt={profile.fullName} className="h-full w-full object-cover" loading="lazy" draggable={false} />
-                <span className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[rgb(0_0_0/0.45)] to-transparent" aria-hidden="true" />
-              </div>
-              <figcaption className="mt-3 text-center sm:text-left">
-                <span className="font-display block text-sm font-semibold text-ink">{profile.fullName}</span>
-                <span className="block font-mono text-[11px] text-subtle">{profile.location}</span>
-              </figcaption>
-            </figure>
-            <div>
-              <p className="font-mono text-xs tracking-[0.3em] text-primary-ink uppercase">{t.myStory}</p>
-              <div className="mt-5 space-y-4">
-                {profile.bio.map((p, i) => (
-                  <p key={i} className={`leading-relaxed ${i === 0 ? "text-lg text-ink" : "text-muted"}`}>
-                    {p}
-                  </p>
-                ))}
-              </div>
+          <div>
+            <p className="font-mono text-xs tracking-[0.3em] text-primary-ink uppercase">{t.myStory}</p>
+            <div className="mt-5 space-y-4">
+              {profile.bio.map((p, i) => (
+                <p key={i} className={`leading-relaxed ${i === 0 ? "text-lg text-ink" : "text-muted"}`}>
+                  {p}
+                </p>
+              ))}
             </div>
           </div>
           <dl className="mt-8 grid gap-3 sm:grid-cols-2">
